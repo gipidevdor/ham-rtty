@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: shogo82148/actions-setup-perl@84c44b5a14f12b311f1bf3d2a70c8807f30b7ab2 # v1
+      - uses: shogo82148/actions-setup-perl@94a8c50434f778e620b3e9818a10cf1f6491124b # v1
         with:
           perl-version: '5.44'
       - name: Build Perl with verified upstream CVE-2026-15534 patches
@@ -109,7 +109,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: shogo82148/actions-setup-perl@84c44b5a14f12b311f1bf3d2a70c8807f30b7ab2 # v1
+      - uses: shogo82148/actions-setup-perl@94a8c50434f778e620b3e9818a10cf1f6491124b # v1
         with:
           perl-version: '5.44'
       - name: Install Perl analyzer
