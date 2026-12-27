@@ -12,9 +12,10 @@ is not an off-air recording and is not counted as field evidence.
 
 Four real RTTY recordings are required: three 50-baud/450-Hz weather-service
 clips and one 45.45-baud/170-Hz amateur clip. Their reviewed inventory is
-[real.json](real.json). Entries identify the still-missing independently annotated release fixtures.
-The free examples have independent decoder output, not authoritative transcripts;
-no field CER or release regression budgets have been fabricated.
+[real.json](real.json). The [annotation record](real/LICENSES.md) identifies
+the complete message blocks extracted from the four licensed off-air examples.
+Their transcripts come from a separate review of the signal frames. The free
+inventory retains its original independent decoder output for comparison.
 
 `perl maint/reception-corpus.pl` fails loudly if any fixture or its provenance
 is missing. Real-audio acceptance remains a release gate. Public WebSDR access

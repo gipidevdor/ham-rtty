@@ -53,7 +53,7 @@ retains original/derivative hashes and reproduction commands. The project's
 Artistic 2.0 licence does not replace those terms or grant rights to third-party
 transmissions. Credits do not imply endorsement.
 
-The four independently annotated release-quality recordings remain missing.
+Four reviewed message blocks are available in the release inventory.
 Admission to that separate [release corpus](../corpus/real/LICENSES.md) requires
 explicit redistribution/adaptation rights, source/author, legal evidence,
 original and derivative hashes, transformations and an independent transcript.

@@ -24,6 +24,10 @@ corpus/free/dwd-uk-morning.wav
 corpus/free/wikipedia-generated.wav
 corpus/real.json
 corpus/real/LICENSES.md
+corpus/real/amateur-1.wav
+corpus/real/weather-1.wav
+corpus/real/weather-2.wav
+corpus/real/weather-3.wav
 docs/README.md
 docs/architecture.md
 docs/benchmarks.md

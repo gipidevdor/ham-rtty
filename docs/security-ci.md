@@ -93,15 +93,9 @@ overlapping the supported Perl range. The
 remains open. A locally named patched interpreter does not establish that the
 GitHub runner has that patch. The audit therefore remains failing.
 
-Pages already publishes four licensed off-air clips and a generated example in
-[the free corpus](../corpus/free/README.md); ordinary tests exercise them.
-Their minimodem references are explicitly labelled non-authoritative. The
-separate [release inventory](../corpus/real.json) still contains four missing
-independently annotated entries, so the author job fails at
-`maint/reception-corpus.pl`. Archive/install checks now run before that gate,
-so its missing data no longer skips package verification. Available examples are retained with their stated
-reference limitations. These remaining failures cannot be reported as passing
-CI on the evidence currently recorded.
+At the time of this audit, the four off-air acceptance recordings were missing.
+See [recording verification](verification.md) for subsequent measurements.
+The dependency audit is a separate release requirement.
 
 ## Interpreter remediation and inventory correction, 2026-11-07
 

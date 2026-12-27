@@ -467,7 +467,7 @@ search acquires one pair at the configured shift. Both paths feed the same
 UART synchroniser. Fading, interference and incorrect parameters can produce
 wrong, partial or empty text. Review each Result's warnings. The
 [verification record](verification.md) reports the tested conditions and
-missing real-recording evidence. Run `perl maint/reception-corpus.pl` to check
+measured off-air character error rates. Run `perl maint/reception-corpus.pl` to check
 fixture admission and measured CER; missing fixtures fail the command.
 
 ## Audio

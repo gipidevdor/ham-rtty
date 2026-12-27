@@ -4,6 +4,27 @@ Development candidate 0.001, measured 2026-10-27. **Not release-qualified.**
 
 ## Current verification summary
 
+### Reviewed reception, 2026-12-27
+
+Run `perl maint/reception-corpus.pl` from the source root. The command checks
+the four hashes and measures edit distance on the raw text, including spaces
+and controls. The [signal review](../corpus/real/LICENSES.md) records message
+boundaries and uncertain symbols. The [inventory](../corpus/real.json) keeps
+references and individual regression limits.
+
+| Capture | Edits / reference length | CER |
+| --- | --- | --- |
+| DWD France daytime | 0 / 146 | 0% |
+| DWD France afternoon | 5 / 146 | 3.42% |
+| DWD UK morning | 1 / 146 | 0.68% |
+| Amateur contest | 0 / 30 | 0% |
+
+These local measurements cover four selected messages. The gate rejects
+any additional edit per recording and retains the overall 25% ceiling.
+The [dependency audit](security-ci.md) remains open.
+
+### Verification before reception review
+
 Supplementary [FreeBSD and Cygwin portability tests](portability.md) pass in all
 three environments on 2026-10-30: 21 files / 1,905 assertions each, followed by
 the example catalog and installed CLI checks. Their [raw record](portability-results.json)
@@ -31,8 +52,7 @@ exercise reset and unit changes, preserve rejection atomicity and verify
 100,001-segment paths. No coverage points are excluded.
 
 Earlier CPU/RAM measurements and hosted runs below remain tied to their own
-revisions; they are not relabelled as measurements of this fix. The missing
-reviewed off-air recordings and dependency audit remain open release gates.
+revisions; they are not relabelled as measurements of this fix. At this revision the off-air and dependency checks were still open.
 
 ## Verification before incremental correctness fixes
 
@@ -117,7 +137,9 @@ Every assigned character in both ITU and US tables round-trips through notation,
 
 Additional tests cover uniform white noise at a theoretical 16.7 dB SNR with 0% CER for the fixed test message, ±2% baud mismatch, ±20 Hz tone offset, reversed polarity, independent S.1-frame oscillators, unequal tone levels, a stronger 1100 Hz carrier, mid-stream resynchronisation, bad stops, USOS and repeated shifts. Backend waveform/chunk equality and PCM 8/16/24-bit conversions are checked separately. These cases establish synthetic behavior, not general radio accuracy.
 
-**Four release-quality, independently annotated fixtures remain missing.** Licensed exploratory examples are now available in [the free corpus](../corpus/free/README.md); their independent decoder outputs are not authoritative transcripts. The [inventory](../corpus/real.json) contains explicit placeholders; no field CER or regression budget is invented. `perl maint/reception-corpus.pl` intentionally fails until licensed, independently annotated fixtures are admitted. The ≤25% CER target is unchanged.
+At this revision the release inventory still held four placeholders and
+the real recording gate failed. The free examples used independent decoder
+output. See the reviewed reception results above for the later measurements.
 
 ## Initial performance and memory
 
