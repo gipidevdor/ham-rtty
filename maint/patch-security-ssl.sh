@@ -37,7 +37,8 @@ fixed=4bd65d6d14c0ed4925e0c34447428191be978712f117a3fca1f62cb3d481c884
 stage=$(mktemp -d "$RUNNER_TEMP/ssl-check.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/lib/IO/Socket/SSL"
-cp "$installed" "$stage/lib/$suffix"
+# CPAN installs read-only modules. The updater checks writability before fetching.
+install -m 0600 "$installed" "$stage/lib/$suffix"
 patch --batch --forward --fuzz=0 -d "$stage" -p1 < "$1"
 verify "$fixed" "$stage/lib/$suffix"
 
@@ -68,6 +69,7 @@ PERL
 verify "$fixed" "$stage/lib/$suffix"
 
 # Replace just the active file. A fresh process must load those exact bytes.
+chmod 0444 "$stage/lib/$suffix"
 mv "$stage/lib/$suffix" "$installed"
 active=$(installed_module)
 test "$active" = "$installed" || { echo "Loaded a different module: $active" >&2; exit 1; }
