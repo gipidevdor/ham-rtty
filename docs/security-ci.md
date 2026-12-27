@@ -22,6 +22,14 @@ Local safe-I/O tests cover exclusive output, failed replacement preservation,
 malformed/truncated RIFF and bounded processing. These tests do not replace
 the dependency audit or hosted workflow analyzers.
 
+## Coverage database
+
+The author job sets `DEVEL_COVER_DB_FORMAT=JSON` for both writing and
+reading its fresh coverage database. This keeps coverage records out of
+the Sereal decoder even when Devel::Cover detects the optional codecs.
+Both codecs remain in the installed audit. This setting does not patch
+their bundled miniz code or change the coverage thresholds.
+
 ## Public suffix updater, 2026-12-27
 
 The [pull request audit](https://github.com/gipidevdor/ham-rtty/actions/runs/52158064831)

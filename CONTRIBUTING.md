@@ -125,8 +125,9 @@ check also runs the complete catalog against the installed library.
 ## Coverage and release checks
 
 Statement/branch targets are 95%/90% for all production modules, including PDL.
-Install PDL for the full coverage gate. Use one consistent source tree per
-database; do not mix old `blib` output with current `lib`. The CI workflow shows
+Install PDL for the full coverage gate. Set `DEVEL_COVER_DB_FORMAT=JSON` for
+both collection and merging with JSON::MaybeXS, as in CI.
+Use one consistent source tree per database; do not mix old `blib` output with current `lib`. The CI workflow shows
 the collection command and `maint/coverage.pl` validates both module inventory
 and percentages. Coverage does not replace independent assertions or field data.
 
