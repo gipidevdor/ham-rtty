@@ -33,6 +33,8 @@ jobs:
           perl "$cpanm_script" --version
           perl "$cpanm_script" --notest --installdeps --with-develop --with-recommends .
           perl "$cpanm_script" --notest CPAN::Audit CPANSA::DB Module::CPANfile PPI PDL 'Pod::Man~v6.1.1'
+          perl "$cpanm_script" --notest 'CPAN::Meta::YAML~0.021' 'File::Path~2.21' 'Module::Load~0.40' 'Net::FTP~3.17'
+          perl -e 'use CPAN::Meta::YAML 0.021 (); use File::Path 2.21 (); use Module::Load 0.40 (); use Net::FTP 3.17 ();'
           perl Makefile.PL
           make
       - name: Record scanner, backend and database versions

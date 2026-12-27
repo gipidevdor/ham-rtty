@@ -22,6 +22,20 @@ Local safe-I/O tests cover exclusive output, failed replacement preservation,
 malformed/truncated RIFF and bounded processing. These tests do not replace
 the dependency audit or hosted workflow analyzers.
 
+## Hosted dependency audit, 2026-12-27
+
+The [security run on main](https://github.com/gipidevdor/ham-rtty/actions/runs/52114020592)
+reported 14 installed matches and 30 declared matches with CPAN::Audit
+20261212.001 and CPANSA::DB 20261227.001. The security workflow now installs
+and checks the minimum fixed versions of CPAN::Meta::YAML (0.021), File::Path
+(2.21), Module::Load (0.40) and Net::FTP (3.17) before auditing the environment.
+These four distributions accounted for eight installed matches in that run.
+
+The database listed no fixed version for the remaining installed matches in
+Perl, File::Temp, IO::Socket::SSL, Sereal::Decoder and Sereal::Encoder.
+The declared ranges matched 29 Perl advisories and one File::Temp advisory.
+Both audits must pass on the candidate commit.
+
 ## Local audit and triage, 2026-10-27
 
 The local installed audit reports **2 matches**; the declared audit reports
