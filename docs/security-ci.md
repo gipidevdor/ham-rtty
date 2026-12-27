@@ -22,6 +22,20 @@ Local safe-I/O tests cover exclusive output, failed replacement preservation,
 malformed/truncated RIFF and bounded processing. These tests do not replace
 the dependency audit or hosted workflow analyzers.
 
+## Public suffix updater, 2026-12-27
+
+The [pull request audit](https://github.com/gipidevdor/ham-rtty/actions/runs/52158064831)
+reported six installed and thirty declared matches. Two installed matches
+concern the list updater in IO::Socket::SSL 2.099. The library and CLI do
+not invoke that updater. The security job now applies the
+[upstream patch](https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78)
+for CVE-2026-129891 and CVE-2026-129892 to the active CI installation.
+It verifies the patch and module hashes, checks HTTPS and rejection of an
+early data terminator offline on a staging copy, then verifies the module
+loaded by a fresh Perl process. The artifact includes the check output.
+A new release or unexpected source requires review. Version 2.099 still
+matches the database. Installed and declared findings remain blocking.
+
 ## Hosted dependency audit, 2026-12-27
 
 The [security run on main](https://github.com/gipidevdor/ham-rtty/actions/runs/52114020592)

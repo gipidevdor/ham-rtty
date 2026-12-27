@@ -37,16 +37,26 @@ jobs:
           perl -e 'use CPAN::Meta::YAML 0.021 (); use File::Path 2.21 (); use Module::Load 0.40 (); use Net::FTP 3.17 ();'
           perl Makefile.PL
           make
+      - name: Apply and test the upstream PublicSuffix security fixes
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 120 \
+            --output "$RUNNER_TEMP/public-suffix.patch" \
+            https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78.patch
+          sh maint/patch-security-ssl.sh "$RUNNER_TEMP/public-suffix.patch" 2>&1 | tee "$RUNNER_TEMP/security-perl/ssl-verification.txt"
       - name: Record scanner, backend and database versions
+        if: ${{ !cancelled() }}
         run: |
           cpan-audit --version
           perl -MPDL -MCPANSA::DB -e 'print "PDL $PDL::VERSION; CPANSA::DB $CPANSA::DB::VERSION\n"'
       - name: Generate supported dependency metadata
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p "$RUNNER_TEMP/declared-audit"
           perl -MCPAN::Meta -MModule::CPANfile -e 'my $meta = CPAN::Meta->load_file("MYMETA.json"); print Module::CPANfile->from_prereqs($meta->prereqs)->to_string' > "$RUNNER_TEMP/declared-audit/cpanfile"
           test -s "$RUNNER_TEMP/declared-audit/cpanfile"
       - name: Audit installed dependencies and interpreter
+        if: ${{ !cancelled() }}
         run: perl maint/audit-dependencies.pl installed > "$RUNNER_TEMP/cpan-audit-installed.json"
       - name: Audit declared dependency constraints
         if: ${{ !cancelled() }}
@@ -62,6 +72,7 @@ jobs:
             ${{ runner.temp }}/security-perl/source-sha256.txt
             ${{ runner.temp }}/security-perl/perl-configuration.txt
             ${{ runner.temp }}/security-perl/regex-tests.txt
+            ${{ runner.temp }}/security-perl/ssl-verification.txt
           if-no-files-found: error
           retention-days: 14
   secrets:

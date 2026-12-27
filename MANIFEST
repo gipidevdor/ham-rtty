@@ -99,6 +99,7 @@ maint/check-install.pl
 maint/coverage.pl
 maint/external-reception.pl
 maint/memory.pl
+maint/patch-security-ssl.sh
 maint/reception-corpus.pl
 maint/site.css
 t/01-baudot.t
