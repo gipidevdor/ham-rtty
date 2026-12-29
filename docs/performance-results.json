@@ -1,0 +1,714 @@
+{
+  "date": "2026-10-27",
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M4",
+    "perl": "5.44.0",
+    "pdl": "2.106"
+  },
+  "protocol": {
+    "message": "CQ CQ DE TESTCALL",
+    "baud": 45.45,
+    "mark_hz": 2125,
+    "shift_hz": 170,
+    "stop_bits": 1.5,
+    "iterations": 3,
+    "block_samples": 4096,
+    "timer": "times CPU and Time::HiRes wall",
+    "excluded": "Event and input preparation, disk I/O, devices, Perl startup and module loading are excluded from operation timers. Workloads ran sequentially without concurrent tests or coverage. Fixed operation/backend order; three calls per operation."
+  },
+  "source_revision": "6b036001daed9cb5c1dae1dd301915638fc2d142",
+  "source_hashes": {
+    "lib/Ham/RTTY/Audio.pm": "a6c427d6932134e1a9c314c553c5935aaada0d95d9c917a2ab0663e6ab575798",
+    "lib/Ham/RTTY/Baudot.pm": "203a3972cab5c592898c66376f639beff7498596b5523b49f130aee0eb589032",
+    "lib/Ham/RTTY/Decoder.pm": "303610849424177154ec4c79baefab02e2fe304f2c28895501616166d31dd802",
+    "lib/Ham/RTTY/Detector.pm": "6c87cfee16c1dea0bfad59675e1ec49740f0fdaef231c5d3b7c58131477c7124",
+    "lib/Ham/RTTY/Encoder.pm": "260e623b3c104c9d7bd8dbf73954053529044ffc25a4bc1bcd07d56da15d9128",
+    "lib/Ham/RTTY/Error.pm": "691583d0f4b5c64061bc103ab2a2b9f00c5926fe047c58ba6e91f917c933e37f",
+    "lib/Ham/RTTY/Events.pm": "0ae66520fddb13dd3ea7c04662c1c8a99880bdf507649795604cccf4aac11d1b",
+    "lib/Ham/RTTY/Generator.pm": "375015e485b6f38f561e02845a7c1efa22d9d67be41f70fb818578ab7f27f01f",
+    "lib/Ham/RTTY/MIDI.pm": "f5d5268bfbd80b262a4e6a15f973b913111c1fdba0936d6baa8c95cbc44fe3ec",
+    "lib/Ham/RTTY/Result.pm": "40dbaafa256001497887f0e293627799db996634c7d5ac98695276290d2b5fd5",
+    "lib/Ham/RTTY/_Internal/Backend.pm": "f2d6cde05da6fa1338d37728d654d8327eb8d35f720eb035468bae91d9c57051",
+    "lib/Ham/RTTY/_Internal/CLI.pm": "b03d72cc45ee02e4f7b784c0967ea30ff24e52610df404ad8dfe127a22b4c2b2",
+    "lib/Ham/RTTY/_Internal/Data.pm": "2eb97d379660230eb4c2b25f11460b517f79a05f2dc2ac2ee8967c57335c9a5e",
+    "lib/Ham/RTTY/_Internal/IO.pm": "40f002ee9e8387683b37bfd6495e65af055bcffacbcdef8f3b5c85e804139c4b",
+    "lib/Ham/RTTY/_Internal/PDL.pm": "64776c39c7d4543b7d83c44c5fb4eddb4fcab92f238becc520f839b63d74405f",
+    "lib/Ham/RTTY/_Internal/Result.pm": "2c766a8d55e308c8c5f18a78c419b995c9668b23050edac81157bb9e0e00663a",
+    "lib/Ham/RTTY/_Internal/Validate.pm": "ae7c1b11263306ee24977e75a7203e6cb6f56d8d55e8e97581c5b4ad4d8505ae",
+    "lib/Ham/RTTY/_Internal/WavWriter.pm": "dda8c056d84c1e328e63f902854cd9f30c28f0dcbff6ab9a1b43d3520ab8c114",
+    "lib/Ham/RTTY.pm": "2fecfbab51d545dfca9217c331071f595016a62ef992b2af570c648d073d4166",
+    "bin/ham-rtty": "8a68a6a629cff5c7585ded8177274c89d1d908be2b77659638d1bcb37afd8908",
+    "maint/benchmark.pl": "8828ad25ff2501784baf7176f1a51a9f8a88be07868eeed7a77c8b8b687149ed",
+    "maint/benchmark-platforms.pl": "c923ef5df2cd3c465aed6eb8d98c3782667718c24027c4adc0c423b686aca3ad"
+  },
+  "benchmarks": [
+    {
+      "command": "perl maint/benchmark.pl --rate 8000 --iterations 3 --block 4096 --known-frequency --json",
+      "mode": "known",
+      "audio_seconds": 3.17025,
+      "block_samples": 4096,
+      "known_frequency": 1,
+      "pdl_available": 1,
+      "perl": "v5.44.0",
+      "results": [
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.18,
+          "cpu_seconds_per_call": 0.06,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.171725988388062,
+          "cpu_realtime_ratio": 0.018925952211970666,
+          "wall_realtime_ratio": 0.01805598805436606
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.01,
+          "cpu_seconds_per_call": 0.00333333333333334,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0137279033660889,
+          "cpu_realtime_ratio": 0.001051441789553928,
+          "wall_realtime_ratio": 0.0014434091282063877
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00360298156738281,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 0.000378832538693879
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 5.00679016113281e-05,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 5.26434840694247e-06
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.18,
+          "cpu_seconds_per_call": 0.06,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.176665067672729,
+          "cpu_realtime_ratio": 0.018925952211970666,
+          "wall_realtime_ratio": 0.018575303490547958
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.0500000000000001,
+          "cpu_seconds_per_call": 0.0166666666666667,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0505881309509277,
+          "cpu_realtime_ratio": 0.005257208947769641,
+          "wall_realtime_ratio": 0.005319047493723176
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.26,
+          "cpu_seconds_per_call": 0.0866666666666667,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.256844997406006,
+          "cpu_realtime_ratio": 0.027337486528402084,
+          "wall_realtime_ratio": 0.027005756371054443
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.02,
+          "cpu_seconds_per_call": 0.00666666666666667,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0139679908752441,
+          "cpu_realtime_ratio": 0.0021028835791078527,
+          "wall_realtime_ratio": 0.0014686529322339565
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00349998474121094,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 0.0003680030219710265
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 4.91142272949219e-05,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 5.164075103953095e-06
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.26,
+          "cpu_seconds_per_call": 0.0866666666666666,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.259590864181519,
+          "cpu_realtime_ratio": 0.027337486528402052,
+          "wall_realtime_ratio": 0.027294468278686645
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.03,
+          "cpu_seconds_per_call": 0.01,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0342879295349121,
+          "cpu_realtime_ratio": 0.0031543253686617777,
+          "wall_realtime_ratio": 0.0036051761990286892
+        }
+      ],
+      "sample_count": 25362,
+      "sample_rate": 8000,
+      "snapshots_per_call": 100
+    },
+    {
+      "command": "perl maint/benchmark.pl --rate 16000 --iterations 3 --block 4096 --known-frequency --json",
+      "mode": "known",
+      "audio_seconds": 3.1703125,
+      "block_samples": 4096,
+      "known_frequency": 1,
+      "pdl_available": 1,
+      "perl": "v5.44.0",
+      "results": [
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.33,
+          "cpu_seconds_per_call": 0.11,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.328612089157104,
+          "cpu_realtime_ratio": 0.03469689502217841,
+          "wall_realtime_ratio": 0.034550967153038695
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.03,
+          "cpu_seconds_per_call": 0.01,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.025831937789917,
+          "cpu_realtime_ratio": 0.0031542631838344013,
+          "wall_realtime_ratio": 0.002716024344594526
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00384211540222168,
+          "cpu_realtime_ratio": 9.119623990678143e-19,
+          "wall_realtime_ratio": 0.00040396810537569823
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 5.38825988769531e-05,
+          "cpu_realtime_ratio": 9.119623990678143e-19,
+          "wall_realtime_ratio": 5.665329929563e-06
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.33,
+          "cpu_seconds_per_call": 0.11,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.334753036499023,
+          "cpu_realtime_ratio": 0.03469689502217841,
+          "wall_realtime_ratio": 0.035196639290188056
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.1,
+          "cpu_seconds_per_call": 0.0333333333333333,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0979762077331543,
+          "cpu_realtime_ratio": 0.010514210612781325,
+          "wall_realtime_ratio": 0.010301424831479998
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.33,
+          "cpu_seconds_per_call": 0.11,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.328773021697998,
+          "cpu_realtime_ratio": 0.03469689502217841,
+          "wall_realtime_ratio": 0.03456788793933279
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.02,
+          "cpu_seconds_per_call": 0.00666666666666667,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0209059715270996,
+          "cpu_realtime_ratio": 0.0021028421225562683,
+          "wall_realtime_ratio": 0.002198097877007351
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00371503829956055,
+          "cpu_realtime_ratio": 9.119623990678143e-19,
+          "wall_realtime_ratio": 0.00039060695116128666
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 4.91142272949219e-05,
+          "cpu_realtime_ratio": 9.119623990678143e-19,
+          "wall_realtime_ratio": 5.163973298628226e-06
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.34,
+          "cpu_seconds_per_call": 0.113333333333333,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.337553024291992,
+          "cpu_realtime_ratio": 0.03574831608345644,
+          "wall_realtime_ratio": 0.03549103590387299
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.0600000000000001,
+          "cpu_seconds_per_call": 0.02,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0596890449523926,
+          "cpu_realtime_ratio": 0.006308526367668803,
+          "wall_realtime_ratio": 0.006275831899052285
+        }
+      ],
+      "sample_count": 50725,
+      "sample_rate": 16000,
+      "snapshots_per_call": 100
+    },
+    {
+      "command": "perl maint/benchmark.pl --rate 8000 --iterations 3 --block 4096 --json",
+      "mode": "search",
+      "audio_seconds": 3.17025,
+      "block_samples": 4096,
+      "known_frequency": 0,
+      "pdl_available": 1,
+      "perl": "v5.44.0",
+      "results": [
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.84,
+          "cpu_seconds_per_call": 0.28,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.844122886657715,
+          "cpu_realtime_ratio": 0.08832111032252979,
+          "wall_realtime_ratio": 0.08875460785508135
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.02,
+          "cpu_seconds_per_call": 0.00666666666666667,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0136809349060059,
+          "cpu_realtime_ratio": 0.0021028835791078527,
+          "wall_realtime_ratio": 0.0014384706680341615
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00361919403076172,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 0.0003805371848446989
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 8.67361737988404e-18,
+          "cpu_seconds_per_call": 2.89120579329468e-18,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 4.88758087158203e-05,
+          "cpu_realtime_ratio": 9.11980377981131e-19,
+          "wall_realtime_ratio": 5.139006778205746e-06
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.85,
+          "cpu_seconds_per_call": 0.283333333333333,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.849984884262085,
+          "cpu_realtime_ratio": 0.08937255211208359,
+          "wall_realtime_ratio": 0.08937096278023132
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.0500000000000001,
+          "cpu_seconds_per_call": 0.0166666666666667,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0511388778686523,
+          "cpu_realtime_ratio": 0.005257208947769641,
+          "wall_realtime_ratio": 0.005376955326199543
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.34,
+          "cpu_seconds_per_call": 0.113333333333333,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.348201036453247,
+          "cpu_realtime_ratio": 0.035749020844833376,
+          "wall_realtime_ratio": 0.036611312089293385
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.0199999999999998,
+          "cpu_seconds_per_call": 0.0066666666666666,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0130259990692139,
+          "cpu_realtime_ratio": 0.002102883579107831,
+          "wall_realtime_ratio": 0.0013696079772062034
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": -2.13370987545147e-16,
+          "cpu_seconds_per_call": -7.11236625150491e-17,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.0036780834197998,
+          "cpu_realtime_ratio": -2.243471729833581e-17,
+          "wall_realtime_ratio": 0.0003867290613042925
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": -2.13370987545147e-16,
+          "cpu_seconds_per_call": -7.11236625150491e-17,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 4.98294830322266e-05,
+          "cpu_realtime_ratio": -2.243471729833581e-17,
+          "wall_realtime_ratio": 5.239280081195133e-06
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.35,
+          "cpu_seconds_per_call": 0.116666666666667,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.348351955413818,
+          "cpu_realtime_ratio": 0.036800462634387514,
+          "wall_realtime_ratio": 0.03662718033949142
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.0299999999999996,
+          "cpu_seconds_per_call": 0.00999999999999986,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0314640998840332,
+          "cpu_realtime_ratio": 0.0031543253686617334,
+          "wall_realtime_ratio": 0.0033082669488771342
+        }
+      ],
+      "sample_count": 25362,
+      "sample_rate": 8000,
+      "snapshots_per_call": 100
+    },
+    {
+      "command": "perl maint/benchmark.pl --rate 16000 --iterations 3 --block 4096 --json",
+      "mode": "search",
+      "audio_seconds": 3.1703125,
+      "block_samples": 4096,
+      "known_frequency": 0,
+      "pdl_available": 1,
+      "perl": "v5.44.0",
+      "results": [
+        {
+          "backend": "perl",
+          "cpu_seconds": 1.6,
+          "cpu_seconds_per_call": 0.533333333333333,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 1.59935593605042,
+          "cpu_realtime_ratio": 0.1682273698045013,
+          "wall_realtime_ratio": 0.16815965156436155
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.0199999999999994,
+          "cpu_seconds_per_call": 0.00666666666666645,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0261139869689941,
+          "cpu_realtime_ratio": 0.0021028421225561993,
+          "wall_realtime_ratio": 0.002745679589314313
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.01,
+          "cpu_seconds_per_call": 0.00333333333333334,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00381302833557129,
+          "cpu_realtime_ratio": 0.0010514210612781359,
+          "wall_realtime_ratio": 0.0004009098299269961
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": -2.13370987545147e-16,
+          "cpu_seconds_per_call": -7.11236625150491e-17,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 4.98294830322266e-05,
+          "cpu_realtime_ratio": -2.2434275017068222e-17,
+          "wall_realtime_ratio": 5.239176793268446e-06
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 1.62,
+          "cpu_seconds_per_call": 0.54,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 1.60975408554077,
+          "cpu_realtime_ratio": 0.17033021192705766,
+          "wall_realtime_ratio": 0.16925293490160878
+        },
+        {
+          "backend": "perl",
+          "cpu_seconds": 0.1,
+          "cpu_seconds_per_call": 0.0333333333333334,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0999999046325684,
+          "cpu_realtime_ratio": 0.010514210612781358,
+          "wall_realtime_ratio": 0.010514200585648722
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.5,
+          "cpu_seconds_per_call": 0.166666666666667,
+          "iterations": 3,
+          "operation": "detect",
+          "wall_seconds": 0.502634048461914,
+          "cpu_realtime_ratio": 0.05257105306390679,
+          "wall_realtime_ratio": 0.05284800246683504
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.0299999999999998,
+          "cpu_seconds_per_call": 0.00999999999999994,
+          "iterations": 3,
+          "operation": "generate",
+          "wall_seconds": 0.0218029022216797,
+          "cpu_realtime_ratio": 0.003154263183834382,
+          "wall_realtime_ratio": 0.002292403059286185
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": -4.26741975090295e-16,
+          "cpu_seconds_per_call": -1.42247325030098e-16,
+          "iterations": 3,
+          "operation": "snapshot_rebuild",
+          "wall_seconds": 0.00362300872802734,
+          "cpu_realtime_ratio": -4.486855003413638e-17,
+          "wall_realtime_ratio": 0.00038093076818424465
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": -4.26741975090295e-16,
+          "cpu_seconds_per_call": -1.42247325030098e-16,
+          "iterations": 3,
+          "operation": "snapshots",
+          "wall_seconds": 5.00679016113281e-05,
+          "cpu_realtime_ratio": -4.486855003413638e-17,
+          "wall_realtime_ratio": 5.2642446248151765e-06
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.52,
+          "cpu_seconds_per_call": 0.173333333333333,
+          "iterations": 3,
+          "operation": "wav_decode",
+          "wall_seconds": 0.522711992263794,
+          "cpu_realtime_ratio": 0.05467389518646285,
+          "wall_realtime_ratio": 0.054959039764880584
+        },
+        {
+          "backend": "pdl",
+          "cpu_seconds": 0.0599999999999992,
+          "cpu_seconds_per_call": 0.0199999999999997,
+          "iterations": 3,
+          "operation": "wav_generate",
+          "wall_seconds": 0.0584540367126465,
+          "cpu_realtime_ratio": 0.006308526367668707,
+          "wall_realtime_ratio": 0.006145980531640177
+        }
+      ],
+      "sample_count": 50725,
+      "sample_rate": 16000,
+      "snapshots_per_call": 100
+    }
+  ],
+  "platform_command": "perl maint/benchmark-platforms.pl --seconds 1 --json platform.json",
+  "platform": {
+    "architecture": "darwin-thread-multi-2level",
+    "detection_samples": 25362,
+    "pcm_samples": 8000,
+    "pdl": "2.106",
+    "perl": "v5.44.0",
+    "platform": "darwin",
+    "results": {
+      "detect": {
+        "pdl": {
+          "calls_per_second": 11.7019402079032,
+          "elapsed_seconds": 1.02547097206116,
+          "iterations": 12
+        },
+        "perl": {
+          "calls_per_second": 17.2070284518056,
+          "elapsed_seconds": 1.04608416557312,
+          "iterations": 18
+        },
+        "speedup": 0.680067464331718
+      },
+      "detect_stream": {
+        "pdl": {
+          "calls_per_second": 11.768639811446,
+          "elapsed_seconds": 1.0196590423584,
+          "iterations": 12
+        },
+        "perl": {
+          "calls_per_second": 17.3652975913641,
+          "elapsed_seconds": 1.03655004501343,
+          "iterations": 18
+        },
+        "speedup": 0.677710229238957
+      },
+      "generate": {
+        "pdl": {
+          "calls_per_second": 226.206232231621,
+          "elapsed_seconds": 1.00350904464722,
+          "iterations": 227
+        },
+        "perl": {
+          "calls_per_second": 218.030422344786,
+          "elapsed_seconds": 1.0044469833374,
+          "iterations": 219
+        },
+        "speedup": 1.03749848208754
+      },
+      "wav_read_16": {
+        "pdl": {
+          "calls_per_second": 923.504153405793,
+          "elapsed_seconds": 1.00053691864014,
+          "iterations": 924
+        },
+        "perl": {
+          "calls_per_second": 1099.57346772385,
+          "elapsed_seconds": 1.0003879070282,
+          "iterations": 1100
+        },
+        "speedup": 0.839874897415881
+      },
+      "wav_read_24": {
+        "pdl": {
+          "calls_per_second": 463.445209884922,
+          "elapsed_seconds": 1.00119709968567,
+          "iterations": 464
+        },
+        "perl": {
+          "calls_per_second": 405.380182478372,
+          "elapsed_seconds": 1.00152897834778,
+          "iterations": 406
+        },
+        "speedup": 1.14323597925177
+      },
+      "wav_read_8": {
+        "pdl": {
+          "calls_per_second": 905.978957526153,
+          "elapsed_seconds": 1.00112700462341,
+          "iterations": 907
+        },
+        "perl": {
+          "calls_per_second": 1073.17688130685,
+          "elapsed_seconds": 1.00076699256897,
+          "iterations": 1074
+        },
+        "speedup": 0.844202827424785
+      },
+      "wav_write_16": {
+        "pdl": {
+          "calls_per_second": 291.701017695648,
+          "elapsed_seconds": 1.00102496147156,
+          "iterations": 292
+        },
+        "perl": {
+          "calls_per_second": 188.231823890321,
+          "elapsed_seconds": 1.00408101081848,
+          "iterations": 189
+        },
+        "speedup": 1.5496902259504
+      },
+      "wav_write_24": {
+        "pdl": {
+          "calls_per_second": 203.983853664537,
+          "elapsed_seconds": 1.00007915496826,
+          "iterations": 204
+        },
+        "perl": {
+          "calls_per_second": 147.410506148427,
+          "elapsed_seconds": 1.00399899482727,
+          "iterations": 148
+        },
+        "speedup": 1.38378097324452
+      },
+      "wav_write_8": {
+        "pdl": {
+          "calls_per_second": 257.988128731526,
+          "elapsed_seconds": 1.00004601478577,
+          "iterations": 258
+        },
+        "perl": {
+          "calls_per_second": 175.787636767506,
+          "elapsed_seconds": 1.00120806694031,
+          "iterations": 176
+        },
+        "speedup": 1.46761247534567
+      }
+    },
+    "sample_rate": 8000,
+    "seconds_per_case": 1
+  }
+}

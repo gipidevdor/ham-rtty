@@ -1,0 +1,48 @@
+Licensing of distributed files
+
+Copyright (c) 2026 Giacomo Picchiarelli.
+
+The project source, original documentation and original synthetic fixtures
+are distributed under the Artistic License 2.0 in LICENSE.
+
+The documentation website's layout, CSS and text-based Perl notation use
+the same license. The site uses system fonts; no third-party branding artwork
+or web fonts are bundled.
+
+Distribution layout, WAV/PCM handling, protected I/O, snapshot validation,
+CLI conventions and documentation-site renderer/style are adapted from
+Ham::CW, https://github.com/gipidevdor/ham-cw, revision f9a1dac, by
+Giacomo Picchiarelli, under Artistic License 2.0. RTTY signalling, character
+tables, UART decoding and dual-tone DSP are implemented in this distribution.
+
+The copyright of The Perl Foundation in LICENSE applies to the license
+text itself; it does not replace the project copyright stated above.
+The license text is included unchanged.
+
+Third-party recordings in corpus/free and corpus/real retain their own licences:
+NIL HEARD / Reception Log DWD excerpts use CC BY 4.0; Bryce835's amateur
+excerpt uses CC0 1.0; the external Wikimedia generated signal has its stated
+public-domain dedication. See corpus/free/LICENSES.md for per-file source
+links, creators, transformations, licence texts and disclaimers, and
+corpus/free.json for hashes and exact reproduction commands.
+
+See corpus/real/LICENSES.md and corpus/real.json for excerpt boundaries,
+independent annotations and measured character error rates.
+Attribution does not imply endorsement. Files without documented provenance
+are not part of the distribution.
+
+CI and external tooling
+
+The supplementary portability workflow is original project configuration.
+It invokes vmactions/freebsd-vm (MIT), cygwin/cygwin-install-action (GNU GPL
+version 3) and cpanminus (the upstream Perl 5 terms: GNU GPL version 1 or
+later, or the Artistic License). These are separately executed CI tools,
+not code relicensed under this project's Artistic License 2.0. Exact pinned
+revisions and upstream licence links are documented in docs/portability.md.
+
+No source from nicomen/perl-matrix is copied or invoked. Downloaded tooling,
+VM images, operating-system packages and optional native dependencies are
+not bundled in the Ham::RTTY archive. Their own licences remain applicable;
+redistributing those components would require reviewing their respective
+terms and bundled dependencies. The same separation applies to externally
+installed SoX and minimodem used when preparing the reception fixtures.

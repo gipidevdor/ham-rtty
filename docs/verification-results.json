@@ -1,0 +1,1044 @@
+{
+  "date": "2026-10-27",
+  "production_revision": "3627c44989eff9ab9c9bbfa5fe409e348008dc85",
+  "environment": {
+    "perl": "5.44.0",
+    "pdl": "2.106",
+    "platform": "macOS ARM64 / Apple M4"
+  },
+  "ordinary_tests": {
+    "command": "HARNESS_PERL_SWITCHES='-Mwarnings=FATAL,all' make test",
+    "files": 17,
+    "assertions": 1796,
+    "exit_status": 0,
+    "wall_seconds": 38
+  },
+  "author_tests": {
+    "command": "PATH=/tmp/rtty-spelling-env/bin:$PATH prove -lr xt",
+    "files": 12,
+    "assertions": 630,
+    "exit_status": 0,
+    "wall_seconds": 16
+  },
+  "coverage": {
+    "statement": {
+      "covered": 1696,
+      "error": 1,
+      "percentage": 99.9410724808486,
+      "total": 1697
+    },
+    "branch": {
+      "covered": 582,
+      "error": 14,
+      "percentage": 97.6510067114094,
+      "total": 596,
+      "uncoverable": 0
+    },
+    "per_module_gate_exit_status": 0,
+    "raw": "coverage-results.json"
+  },
+  "security": {
+    "installed_matches": 2,
+    "declared_matches": 38,
+    "dependency_audit_exit_status": 1,
+    "actionlint": "1.7.12: pass",
+    "zizmor": "1.31.1 offline auditor persona: no findings, no suppressions",
+    "gitleaks": "8.30.1: no leaks in six pre-quality commits and source scan; final history to be scanned separately",
+    "unsafe_construct_policies": "four passed"
+  },
+  "site": {
+    "html_pages": 38,
+    "local_links_and_anchors_checked": 1735,
+    "css": "byte-identical to Ham::CW f9a1dac, including original attribution",
+    "visual_review": "local browser inspection"
+  },
+  "open_gates": [
+    "four reviewed real RTTY fixtures and CER budgets missing",
+    "dependency audit remains nonzero despite triage"
+  ],
+  "release_qualified": false,
+  "distribution": {
+    "distcheck_exit_status": 0,
+    "disttest": {
+      "files": 17,
+      "assertions": 1796,
+      "exit_status": 0
+    },
+    "archive_contract_exit_status": 0,
+    "isolated_installation_exit_status": 0,
+    "installed_cli_and_examples": "PASS",
+    "scope": "Candidate with identical production code; final documentation-only archive is rebuilt and checked again."
+  },
+  "copyright_documentation_update": {
+    "date": "2026-10-27",
+    "holder": "Giacomo Picchiarelli",
+    "year": 2026,
+    "author_tests": {
+      "files": 12,
+      "assertions": 679,
+      "exit_status": 0
+    },
+    "license_text_sha256": "bae466ac8d7100c304fe76632ccc627203a3897d3f7166f3cce00fb9df8c2074",
+    "reference_css_sha256": "4d48d00e36e29e9f4d79d428f37f9cf26c13e9f8148605343519ba1690b438a9",
+    "scope": "README, guide index, NOTICE, all public module POD and every rendered page footer; no signal-processing changes."
+  },
+  "shared_reference_alignment": {
+    "date": "2026-10-27",
+    "reference": "https://github.com/gipidevdor/ham-cw",
+    "reference_revision": "f9a1dac329164cd1a5857ac1fa845e77a3e2e667",
+    "common_implementations": [
+      "lib/Ham/RTTY/Audio.pm",
+      "lib/Ham/RTTY/Error.pm",
+      "lib/Ham/RTTY/_Internal/Data.pm",
+      "lib/Ham/RTTY/_Internal/Validate.pm",
+      "lib/Ham/RTTY/_Internal/IO.pm",
+      "lib/Ham/RTTY/_Internal/WavWriter.pm",
+      "lib/Ham/RTTY/_Internal/Backend.pm",
+      "maint/archive.pl",
+      "maint/check-dist.pl",
+      "maint/check-install.pl",
+      "maint/audit-dependencies.pl",
+      "xt/tidy.t",
+      "xt/critic.t",
+      "xt/pod.t",
+      "xt/metadata.t",
+      "xt/security-audit.t",
+      "xt/release-tools.t",
+      "SECURITY.md",
+      ".github/workflows/security.yml",
+      "examples/run-all.pl",
+      "examples/pcm-streams.pl"
+    ],
+    "comparison": "Normalize package/distribution/command/error-prefix names and public version; format Perl with the same .perltidyrc. Public Audio/Error comparison covers executable code; their RTTY examples differ. Other entries compare complete content.",
+    "ordinary_tests": {
+      "files": 18,
+      "assertions": 1952,
+      "exit_status": 0
+    },
+    "author_tests": {
+      "files": 12,
+      "assertions": 716,
+      "exit_status": 0
+    },
+    "catalog_examples": 10,
+    "remaining_differences": [
+      "RTTY character/framing/tone/DSP and receiver options",
+      "two-note MIDI and USOS",
+      "single-station reception; no CW multichannel methods",
+      "missing reviewed real RTTY recordings and their unmeasured CER",
+      "actual RTTY measurement/advisory records",
+      "additional minimum-version/spelling/per-module coverage gates and audited workflow changes",
+      "requested visible project copyright"
+    ]
+  },
+  "hosted_ci_2026_10_27": {
+    "tests": {
+      "databaseId": 40493543001,
+      "headSha": "008eca1891d2c926b49a8c807851722df451542b",
+      "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "Author checks and distribution",
+          "conclusion": "failure",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153157786"
+        },
+        {
+          "name": "ubuntu-latest / Perl 5.44",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153157952"
+        },
+        {
+          "name": "PDL / windows-latest",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153157982"
+        },
+        {
+          "name": "ubuntu-latest / Perl 5.20",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158015"
+        },
+        {
+          "name": "macos-latest / Perl 5.40",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158017"
+        },
+        {
+          "name": "PDL / macos-latest",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158022"
+        },
+        {
+          "name": "windows-latest / Perl 5.40",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158023"
+        },
+        {
+          "name": "PDL / ubuntu-latest",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158025"
+        },
+        {
+          "name": "PDL minimum / Perl 5.20",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158077"
+        },
+        {
+          "name": "PDL / macos-15-intel",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158112"
+        },
+        {
+          "name": "ubuntu-latest / Perl 5.40",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158114"
+        },
+        {
+          "name": "ubuntu-latest / Perl 5.34",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543001/job/122153158372"
+        }
+      ]
+    },
+    "security": {
+      "databaseId": 40493543170,
+      "headSha": "008eca1891d2c926b49a8c807851722df451542b",
+      "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "Perl unsafe constructs",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170/job/122153158275"
+        },
+        {
+          "name": "CVEs / Perl and installed CPAN dependencies",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170/job/122153158579"
+        },
+        {
+          "name": "Secrets / complete Git history",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170/job/122153158803"
+        },
+        {
+          "name": "Workflow security and syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170/job/122153159105"
+        },
+        {
+          "name": "Security checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40493543170/job/122156082641"
+        }
+      ]
+    }
+  },
+  "dependabot_pages_update": {
+    "date": "2026-10-27",
+    "merged_prs": [
+      "https://github.com/gipidevdor/ham-rtty/pull/1",
+      "https://github.com/gipidevdor/ham-rtty/pull/2"
+    ],
+    "configure_pages": {
+      "version": "6.0.0",
+      "sha": "45bfe0192ca1faeb007ade9deae92b16b8254a0d"
+    },
+    "upload_pages_artifact": {
+      "version": "5.0.0",
+      "sha": "fc324d3547104276b827a68afc52ff2a11cc49c9"
+    },
+    "checks": "Both updated PR heads passed documentation build/upload and workflow security checks; no release gate was removed or weakened."
+  },
+  "ergonomics_review": {
+    "date": "2026-10-27",
+    "version": "0.001",
+    "source_revision": "1286e5990f189c68a7c44f73dd26af2a8cdce461",
+    "source_sha256": {
+      "lib/Ham/RTTY/Audio.pm": "a6c427d6932134e1a9c314c553c5935aaada0d95d9c917a2ab0663e6ab575798",
+      "lib/Ham/RTTY/Baudot.pm": "203a3972cab5c592898c66376f639beff7498596b5523b49f130aee0eb589032",
+      "lib/Ham/RTTY/Decoder.pm": "303610849424177154ec4c79baefab02e2fe304f2c28895501616166d31dd802",
+      "lib/Ham/RTTY/Detector.pm": "1e7f7872c84ddd15d24ecaea37331266c95b3048fc3cfbebfac947064940bddd",
+      "lib/Ham/RTTY/Encoder.pm": "260e623b3c104c9d7bd8dbf73954053529044ffc25a4bc1bcd07d56da15d9128",
+      "lib/Ham/RTTY/Error.pm": "691583d0f4b5c64061bc103ab2a2b9f00c5926fe047c58ba6e91f917c933e37f",
+      "lib/Ham/RTTY/Events.pm": "0ae66520fddb13dd3ea7c04662c1c8a99880bdf507649795604cccf4aac11d1b",
+      "lib/Ham/RTTY/Generator.pm": "375015e485b6f38f561e02845a7c1efa22d9d67be41f70fb818578ab7f27f01f",
+      "lib/Ham/RTTY/MIDI.pm": "f5d5268bfbd80b262a4e6a15f973b913111c1fdba0936d6baa8c95cbc44fe3ec",
+      "lib/Ham/RTTY/Result.pm": "40dbaafa256001497887f0e293627799db996634c7d5ac98695276290d2b5fd5",
+      "lib/Ham/RTTY/_Internal/Backend.pm": "f2d6cde05da6fa1338d37728d654d8327eb8d35f720eb035468bae91d9c57051",
+      "lib/Ham/RTTY/_Internal/CLI.pm": "b03d72cc45ee02e4f7b784c0967ea30ff24e52610df404ad8dfe127a22b4c2b2",
+      "lib/Ham/RTTY/_Internal/Data.pm": "2eb97d379660230eb4c2b25f11460b517f79a05f2dc2ac2ee8967c57335c9a5e",
+      "lib/Ham/RTTY/_Internal/IO.pm": "40f002ee9e8387683b37bfd6495e65af055bcffacbcdef8f3b5c85e804139c4b",
+      "lib/Ham/RTTY/_Internal/PDL.pm": "64776c39c7d4543b7d83c44c5fb4eddb4fcab92f238becc520f839b63d74405f",
+      "lib/Ham/RTTY/_Internal/Result.pm": "2c766a8d55e308c8c5f18a78c419b995c9668b23050edac81157bb9e0e00663a",
+      "lib/Ham/RTTY/_Internal/Validate.pm": "ae7c1b11263306ee24977e75a7203e6cb6f56d8d55e8e97581c5b4ad4d8505ae",
+      "lib/Ham/RTTY/_Internal/WavWriter.pm": "dda8c056d84c1e328e63f902854cd9f30c28f0dcbff6ab9a1b43d3520ab8c114",
+      "lib/Ham/RTTY.pm": "4c28f29ac5951706d306127d0a925f1f06b60e8b28937599e8ca1c0466233224"
+    },
+    "ordinary_tests": {
+      "command": "HARNESS_PERL_SWITCHES='-Mwarnings=FATAL,all' prove -lr t",
+      "files": 18,
+      "assertions": 1980,
+      "exit_status": 0
+    },
+    "author_tests": {
+      "command": "PATH=/tmp/rtty-spelling-env/bin:$PATH prove -lr xt",
+      "files": 12,
+      "assertions": 717,
+      "exit_status": 0
+    },
+    "coverage_command": "HARNESS_PERL_SWITCHES='-MDevel::Cover=-db,/tmp/ham-rtty-cover-ergonomics-20261027,-blib,0,-coverage,statement,branch,condition,-select,lib/Ham,-ignore,^t/' prove -j2 -lr t",
+    "coverage": {
+      "modules": {
+        "lib/Ham/RTTY.pm": {
+          "branch": {
+            "covered": 28,
+            "error": 0,
+            "percentage": 100,
+            "total": 28,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 186,
+            "percentage": 100,
+            "total": 186
+          },
+          "total": {
+            "covered": 214,
+            "error": 0,
+            "percentage": 100,
+            "total": 214,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Audio.pm": {
+          "branch": {
+            "covered": 73,
+            "error": 1,
+            "percentage": 98.6486486486486,
+            "total": 74,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 158,
+            "percentage": 100,
+            "total": 158
+          },
+          "total": {
+            "covered": 231,
+            "error": 1,
+            "percentage": 99.5689655172414,
+            "total": 232,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Baudot.pm": {
+          "branch": {
+            "covered": 10,
+            "error": 0,
+            "percentage": 100,
+            "total": 10,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 36,
+            "percentage": 100,
+            "total": 36
+          },
+          "total": {
+            "covered": 46,
+            "error": 0,
+            "percentage": 100,
+            "total": 46,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Decoder.pm": {
+          "branch": {
+            "covered": 44,
+            "error": 0,
+            "percentage": 100,
+            "total": 44,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 138,
+            "percentage": 100,
+            "total": 138
+          },
+          "total": {
+            "covered": 182,
+            "error": 0,
+            "percentage": 100,
+            "total": 182,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Detector.pm": {
+          "branch": {
+            "covered": 50,
+            "error": 0,
+            "percentage": 100,
+            "total": 50,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 168,
+            "percentage": 100,
+            "total": 168
+          },
+          "total": {
+            "covered": 218,
+            "error": 0,
+            "percentage": 100,
+            "total": 218,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Encoder.pm": {
+          "branch": {
+            "covered": 38,
+            "error": 0,
+            "percentage": 100,
+            "total": 38,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 91,
+            "percentage": 100,
+            "total": 91
+          },
+          "total": {
+            "covered": 129,
+            "error": 0,
+            "percentage": 100,
+            "total": 129,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Error.pm": {
+          "branch": {
+            "covered": 8,
+            "error": 0,
+            "percentage": 100,
+            "total": 8,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 46,
+            "percentage": 100,
+            "total": 46
+          },
+          "total": {
+            "covered": 54,
+            "error": 0,
+            "percentage": 100,
+            "total": 54,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Events.pm": {
+          "branch": {
+            "covered": 39,
+            "error": 1,
+            "percentage": 97.5,
+            "total": 40,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 65,
+            "percentage": 100,
+            "total": 65
+          },
+          "total": {
+            "covered": 104,
+            "error": 1,
+            "percentage": 99.0476190476191,
+            "total": 105,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Generator.pm": {
+          "branch": {
+            "covered": 24,
+            "error": 0,
+            "percentage": 100,
+            "total": 24,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 92,
+            "percentage": 100,
+            "total": 92
+          },
+          "total": {
+            "covered": 116,
+            "error": 0,
+            "percentage": 100,
+            "total": 116,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/MIDI.pm": {
+          "branch": {
+            "covered": 18,
+            "error": 0,
+            "percentage": 100,
+            "total": 18,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 64,
+            "percentage": 100,
+            "total": 64
+          },
+          "total": {
+            "covered": 82,
+            "error": 0,
+            "percentage": 100,
+            "total": 82,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/Result.pm": {
+          "branch": {
+            "covered": 20,
+            "error": 0,
+            "percentage": 100,
+            "total": 20,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 65,
+            "percentage": 100,
+            "total": 65
+          },
+          "total": {
+            "covered": 85,
+            "error": 0,
+            "percentage": 100,
+            "total": 85,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/Backend.pm": {
+          "branch": {
+            "covered": 8,
+            "error": 0,
+            "percentage": 100,
+            "total": 8,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 21,
+            "error": 1,
+            "percentage": 95.4545454545455,
+            "total": 22
+          },
+          "total": {
+            "covered": 29,
+            "error": 1,
+            "percentage": 96.6666666666667,
+            "total": 30,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/CLI.pm": {
+          "branch": {
+            "covered": 122,
+            "error": 8,
+            "percentage": 93.8461538461538,
+            "total": 130,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 287,
+            "percentage": 100,
+            "total": 287
+          },
+          "total": {
+            "covered": 409,
+            "error": 8,
+            "percentage": 98.0815347721823,
+            "total": 417,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/Data.pm": {
+          "branch": {
+            "covered": 10,
+            "error": 0,
+            "percentage": 100,
+            "total": 10,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 35,
+            "percentage": 100,
+            "total": 35
+          },
+          "total": {
+            "covered": 45,
+            "error": 0,
+            "percentage": 100,
+            "total": 45,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/IO.pm": {
+          "branch": {
+            "covered": 39,
+            "error": 3,
+            "percentage": 92.8571428571429,
+            "total": 42,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 82,
+            "percentage": 100,
+            "total": 82
+          },
+          "total": {
+            "covered": 121,
+            "error": 3,
+            "percentage": 97.5806451612903,
+            "total": 124,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/PDL.pm": {
+          "branch": {
+            "covered": 18,
+            "error": 0,
+            "percentage": 100,
+            "total": 18,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 50,
+            "percentage": 100,
+            "total": 50
+          },
+          "total": {
+            "covered": 68,
+            "error": 0,
+            "percentage": 100,
+            "total": 68,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/Result.pm": {
+          "branch": {},
+          "statement": {
+            "covered": 16,
+            "percentage": 100,
+            "total": 16
+          },
+          "total": {
+            "covered": 16,
+            "percentage": 100,
+            "total": 16
+          }
+        },
+        "lib/Ham/RTTY/_Internal/Validate.pm": {
+          "branch": {
+            "covered": 18,
+            "error": 0,
+            "percentage": 100,
+            "total": 18,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 50,
+            "percentage": 100,
+            "total": 50
+          },
+          "total": {
+            "covered": 68,
+            "error": 0,
+            "percentage": 100,
+            "total": 68,
+            "uncoverable": 0
+          }
+        },
+        "lib/Ham/RTTY/_Internal/WavWriter.pm": {
+          "branch": {
+            "covered": 27,
+            "error": 1,
+            "percentage": 96.4285714285714,
+            "total": 28,
+            "uncoverable": 0
+          },
+          "statement": {
+            "covered": 61,
+            "percentage": 100,
+            "total": 61
+          },
+          "total": {
+            "covered": 88,
+            "error": 1,
+            "percentage": 98.876404494382,
+            "total": 89,
+            "uncoverable": 0
+          }
+        }
+      },
+      "total": {
+        "branch": {
+          "covered": 594,
+          "error": 14,
+          "percentage": 97.6973684210526,
+          "total": 608,
+          "uncoverable": 0
+        },
+        "statement": {
+          "covered": 1711,
+          "error": 1,
+          "percentage": 99.9415887850467,
+          "total": 1712
+        },
+        "total": {
+          "covered": 2305,
+          "error": 15,
+          "percentage": 99.3534482758621,
+          "total": 2320,
+          "uncoverable": 0
+        }
+      }
+    },
+    "per_module_coverage_gate_exit_status": 0,
+    "archive_contract_exit_status": 0,
+    "isolated_installation_exit_status": 0,
+    "installed_cli_and_example_catalog": "PASS",
+    "installed_archive_sha256": "1be59a506dd9dd453d360029bad4b6b66b317d6d89de1d1c946f24aa9b1ea1c7",
+    "archive_scope": "Tested archive contains this source revision. Verification documentation is added afterward; the final archive is rebuilt and its metadata contract rechecked.",
+    "behavior_checks": [
+      "Verbatim CLI quick start in an empty directory recovers CQ TEST without warnings.",
+      "Streaming guide emits SOS twice, including collected-sample reception.",
+      "Known-tone and searching low-rate reception work with Perl and PDL; explicit invalid bands are rejected.",
+      "Lenient events, WAV and MIDI report substitution on stderr and retain usable JSON/binary output."
+    ],
+    "unchanged_contracts": [
+      "Facade constructor stores generation settings; reception settings remain explicit as in Ham-CW.",
+      "All public versions remain 0.001.",
+      "No real-recording or dependency-audit release gate was weakened."
+    ]
+  },
+  "ram_backend_comparison": {
+    "date": "2026-10-27",
+    "source_revision": "e55326fb2a3d835ce27387e64527f0e330ecc4d4",
+    "raw": "memory-results.json",
+    "observations": 30,
+    "repetitions_per_case_backend": 3,
+    "fresh_processes": true,
+    "baseline_subtracted": false,
+    "summary": [
+      {
+        "case": "baseline",
+        "backend": "perl",
+        "observations": 3,
+        "median_peak_rss_bytes": 14712832,
+        "min_peak_rss_bytes": 14712832,
+        "max_peak_rss_bytes": 14729216,
+        "median_wall_seconds": 0.04
+      },
+      {
+        "case": "baseline",
+        "backend": "pdl",
+        "observations": 3,
+        "median_peak_rss_bytes": 21692416,
+        "min_peak_rss_bytes": 21626880,
+        "max_peak_rss_bytes": 21725184,
+        "median_wall_seconds": 0.07
+      },
+      {
+        "case": "read_wav_120s_48khz",
+        "backend": "perl",
+        "observations": 3,
+        "median_peak_rss_bytes": 21708800,
+        "min_peak_rss_bytes": 21708800,
+        "max_peak_rss_bytes": 21757952,
+        "median_wall_seconds": 12.27
+      },
+      {
+        "case": "read_wav_120s_48khz",
+        "backend": "pdl",
+        "observations": 3,
+        "median_peak_rss_bytes": 28884992,
+        "min_peak_rss_bytes": 28803072,
+        "max_peak_rss_bytes": 28917760,
+        "median_wall_seconds": 7.8
+      },
+      {
+        "case": "read_wav_dwd_30s_8khz",
+        "backend": "perl",
+        "observations": 3,
+        "median_peak_rss_bytes": 17661952,
+        "min_peak_rss_bytes": 17498112,
+        "max_peak_rss_bytes": 17678336,
+        "median_wall_seconds": 0.63
+      },
+      {
+        "case": "read_wav_dwd_30s_8khz",
+        "backend": "pdl",
+        "observations": 3,
+        "median_peak_rss_bytes": 24657920,
+        "min_peak_rss_bytes": 24625152,
+        "max_peak_rss_bytes": 24756224,
+        "median_wall_seconds": 0.98
+      },
+      {
+        "case": "stream_samples_120s_48khz",
+        "backend": "perl",
+        "observations": 3,
+        "median_peak_rss_bytes": 19480576,
+        "min_peak_rss_bytes": 19398656,
+        "max_peak_rss_bytes": 19496960,
+        "median_wall_seconds": 0.91
+      },
+      {
+        "case": "stream_samples_120s_48khz",
+        "backend": "pdl",
+        "observations": 3,
+        "median_peak_rss_bytes": 28196864,
+        "min_peak_rss_bytes": 28082176,
+        "max_peak_rss_bytes": 28246016,
+        "median_wall_seconds": 0.7
+      },
+      {
+        "case": "collect_samples_120s_48khz",
+        "backend": "perl",
+        "observations": 3,
+        "median_peak_rss_bytes": 215171072,
+        "min_peak_rss_bytes": 215138304,
+        "max_peak_rss_bytes": 215171072,
+        "median_wall_seconds": 1.05
+      },
+      {
+        "case": "collect_samples_120s_48khz",
+        "backend": "pdl",
+        "observations": 3,
+        "median_peak_rss_bytes": 223887360,
+        "min_peak_rss_bytes": 223887360,
+        "max_peak_rss_bytes": 224018432,
+        "median_wall_seconds": 0.74
+      }
+    ],
+    "reception_text_identical_across_backends": true,
+    "all_sample_counts_verified": true
+  },
+  "bounded_reception_memory": {
+    "date": "2026-10-27",
+    "source_revision": "084dbc682b3fc29714a0b9e8c0ffcab0424bc770",
+    "raw": "memory-optimization-results.json",
+    "ordinary_tests": {
+      "files": 20,
+      "assertions": 2059,
+      "exit_status": 0
+    },
+    "author_tests": {
+      "files": 12,
+      "assertions": 824,
+      "exit_status": 0
+    },
+    "coverage": {
+      "branch": {
+        "covered": 607,
+        "error": 15,
+        "percentage": 97.588424437299,
+        "total": 622,
+        "uncoverable": 0
+      },
+      "statement": {
+        "covered": 1750,
+        "error": 1,
+        "percentage": 99.9428897772701,
+        "total": 1751
+      },
+      "total": {
+        "covered": 2357,
+        "error": 16,
+        "percentage": 99.3257479983144,
+        "total": 2373,
+        "uncoverable": 0
+      }
+    },
+    "per_module_coverage_gate_exit_status": 0,
+    "ram_observations": 30,
+    "new_regression_assertions": 29,
+    "old_failed_assertions": 9,
+    "default_backend": "perl",
+    "streaming_block_samples": 4096
+  },
+  "current_summary": {
+    "date": "2026-10-27",
+    "version": "0.001",
+    "production_revision": "f7cc5d908426b1a7d07eeb7fc4d96b671f940755",
+    "raw": "correctness-results.json",
+    "ordinary_tests": {
+      "command": "HARNESS_PERL_SWITCHES='-Mwarnings=FATAL,all' prove -lr t",
+      "files": 21,
+      "assertions": 2099,
+      "exit_status": 0
+    },
+    "author_tests": {
+      "command": "PATH=/tmp/rtty-spelling-correctness/bin:$PATH prove -lr xt",
+      "files": 12,
+      "assertions": 826,
+      "exit_status": 0,
+      "skipped_files": 0,
+      "codespell": "2.4.1"
+    },
+    "coverage": {
+      "branch": {
+        "covered": 622,
+        "error": 18,
+        "percentage": 97.1875,
+        "total": 640,
+        "uncoverable": 0
+      },
+      "statement": {
+        "covered": 1771,
+        "error": 1,
+        "percentage": 99.9435665914221,
+        "total": 1772
+      },
+      "total": {
+        "covered": 2393,
+        "error": 19,
+        "percentage": 99.212271973466,
+        "total": 2412,
+        "uncoverable": 0
+      }
+    },
+    "per_module_coverage_gate_exit_status": 0,
+    "release_qualified": false,
+    "open_release_gates": [
+      "Four independently reviewed off-air fixtures",
+      "Dependency audit findings"
+    ]
+  },
+  "pre_correctness_summary": {
+    "date": "2026-10-27",
+    "version": "0.001",
+    "production_revision": "084dbc682b3fc29714a0b9e8c0ffcab0424bc770",
+    "documentation_revision": "bad2d2f6f56b56590bb84bedbb2f8f4f252021fd",
+    "historical_top_level_fields": "The original top-level measurements remain tied to production_revision; this summary links subsequent evidence without relabelling it.",
+    "ordinary_tests": {
+      "files": 20,
+      "assertions": 2059,
+      "exit_status": 0
+    },
+    "author_tests": {
+      "files": 12,
+      "assertions": 824,
+      "exit_status": 0
+    },
+    "coverage_raw": "memory-optimization-results.json",
+    "performance_raw": "performance-results.json",
+    "platform_raw": "platform-results.json",
+    "hosted_run": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415",
+    "hosted_jobs": [
+      {
+        "name": "Author checks and distribution",
+        "conclusion": "failure",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126414"
+      },
+      {
+        "name": "ubuntu-latest / Perl 5.20",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126856"
+      },
+      {
+        "name": "ubuntu-latest / Perl 5.40",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126888"
+      },
+      {
+        "name": "PDL / macos-15-intel",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126958"
+      },
+      {
+        "name": "ubuntu-latest / Perl 5.34",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126967"
+      },
+      {
+        "name": "PDL minimum / Perl 5.20",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275126996"
+      },
+      {
+        "name": "PDL / windows-latest",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127016"
+      },
+      {
+        "name": "PDL / ubuntu-latest",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127082"
+      },
+      {
+        "name": "PDL / macos-latest",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127226"
+      },
+      {
+        "name": "windows-latest / Perl 5.40",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127295"
+      },
+      {
+        "name": "ubuntu-latest / Perl 5.44",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127324"
+      },
+      {
+        "name": "macos-latest / Perl 5.40",
+        "conclusion": "success",
+        "url": "https://github.com/gipidevdor/ham-rtty/actions/runs/40528671415/job/122275127920"
+      }
+    ],
+    "release_qualified": false,
+    "open_release_gates": [
+      "Four licensed independently annotated off-air fixtures",
+      "Dependency CVE audit findings"
+    ]
+  },
+  "supplementary_portability": {
+    "date": "2026-10-30",
+    "source_revision": "5c7c28f455925be82d72dffd52c75c3dedbefc03",
+    "raw": "portability-results.json",
+    "run_url": "https://github.com/gipidevdor/ham-rtty/actions/runs/41114581033",
+    "jobs": [
+      {
+        "name": "FreeBSD 14.5 / Perl",
+        "conclusion": "success",
+        "perl": "5.42.3",
+        "test_files": 21,
+        "assertions": 1905
+      },
+      {
+        "name": "FreeBSD 15.1 / Perl",
+        "conclusion": "success",
+        "perl": "5.42.3",
+        "test_files": 21,
+        "assertions": 1905
+      },
+      {
+        "name": "Cygwin x86_64 / Perl",
+        "conclusion": "success",
+        "perl": "5.44.0",
+        "test_files": 21,
+        "assertions": 1905
+      }
+    ]
+  }
+}
